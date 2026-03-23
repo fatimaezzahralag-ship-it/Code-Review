@@ -12,7 +12,7 @@ import { AuthService } from '../services/auth.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  constructor(private authService: AuthService) { }
+  constructor(private readonly authService: AuthService) { }
 
   private isAuthEndpoint(url: string): boolean {
     return url.includes('/auth/login') ||

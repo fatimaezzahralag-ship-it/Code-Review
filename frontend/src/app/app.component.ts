@@ -165,8 +165,8 @@ export class AppComponent {
   isLoggedIn = false;
 
   constructor(
-    private authService: AuthService,
-    private router: Router
+    private readonly authService: AuthService,
+    private readonly router: Router
   ) {
     this.authService.getIsLoggedIn().subscribe(loggedIn => {
       this.isLoggedIn = loggedIn;

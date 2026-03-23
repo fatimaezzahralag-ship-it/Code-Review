@@ -59,13 +59,13 @@ export class LoginComponent implements OnInit {
 
   loginWithGoogle(): void {
     if (this.oauthUrls.google) {
-      window.location.href = this.oauthUrls.google;
+      globalThis.location.href = this.oauthUrls.google;
     }
   }
 
   loginWithGithub(): void {
     if (this.oauthUrls.github) {
-      window.location.href = this.oauthUrls.github;
+      globalThis.location.href = this.oauthUrls.github;
     }
   }
 }
