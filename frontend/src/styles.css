@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root {
+    --bg-ink: #11100e;
+    --bg-charcoal: #1b1916;
+    --bg-cream: #f7f2e8;
+    --bg-paper: #fffdf9;
+    --gold: #d6b26e;
+    --gold-strong: #b78b43;
+    --text-main: #2f2a23;
+    --text-muted: #6d6458;
+    --danger: #8b1e1e;
+    --danger-soft: #f7dfdf;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --shadow-soft: 0 24px 52px rgba(22, 18, 10, 0.12);
+    --shadow-card: 0 14px 34px rgba(22, 18, 10, 0.08);
+    --line-gold: rgba(214, 178, 110, 0.35);
+    --glass: rgba(255, 255, 255, 0.66);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    color: var(--text-main);
+    background: radial-gradient(circle at 10% 8%, rgba(214, 178, 110, 0.12), transparent 40%), radial-gradient(circle at 92% 3%, rgba(183, 139, 67, 0.12), transparent 36%), linear-gradient(180deg, #f6f1e7 0%, #f2ece1 55%, #efe7da 100%);
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+}
+
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    right: -90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(183, 139, 67, 0.14), transparent 70%);
+}
+
+body::after {
+    width: 500px;
+    height: 500px;
+    bottom: -160px;
+    left: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214, 178, 110, 0.1), transparent 70%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background: rgba(214, 178, 110, 0.3);
+    color: #201a12;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(27, 25, 22, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d6b26e, #b78b43);
+    border-radius: 999px;
+}

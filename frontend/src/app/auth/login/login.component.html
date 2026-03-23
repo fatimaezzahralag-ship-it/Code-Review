@@ -1,0 +1,79 @@
+<div class="login-container">
+  <section class="login-hero" aria-hidden="true">
+    <p class="hero-eyebrow">Signature Experience</p>
+    <h1>Review Code Like A Luxury Product Team</h1>
+    <p class="hero-copy">
+      Boutique-grade quality checks, intelligent risk signals, and elegant delivery in one refined workspace.
+    </p>
+    <div class="hero-pill-row">
+      <span>Security</span>
+      <span>Performance</span>
+      <span>Craftsmanship</span>
+    </div>
+  </section>
+
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="card-subtitle">Enter your credentials to continue your premium review workflow.</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="Enter your email"
+          class="form-control"
+        >
+        <small class="error" *ngIf="f['email'].invalid && f['email'].touched">
+          <span *ngIf="f['email'].errors?.['required']">Email is required</span>
+          <span *ngIf="f['email'].errors?.['email']">Email is invalid</span>
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          formControlName="password" 
+          placeholder="Enter your password"
+          class="form-control"
+        >
+        <small class="error" *ngIf="f['password'].invalid && f['password'].touched">
+          <span *ngIf="f['password'].errors?.['required']">Password is required</span>
+          <span *ngIf="f['password'].errors?.['minlength']">Password must be at least 6 characters</span>
+        </small>
+      </div>
+
+      <div class="error-message" *ngIf="error">{{ error }}</div>
+
+      <button 
+        type="submit" 
+        [disabled]="loading || loginForm.invalid"
+        class="btn-primary"
+      >
+        {{ loading ? 'Signing In...' : 'Enter Atelier' }}
+      </button>
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <div class="oauth-buttons">
+      <button (click)="loginWithGoogle()" class="btn-google" [disabled]="!oauthUrls.google">
+        Login with Google
+      </button>
+      <button (click)="loginWithGithub()" class="btn-github" [disabled]="!oauthUrls.github">
+        Login with GitHub
+      </button>
+    </div>
+
+    <small class="error" *ngIf="!oauthUrls.google || !oauthUrls.github">
+      Social login is not configured for this local environment.
+    </small>
+
+    <p class="register-link">
+      Don't have an account? <a routerLink="/auth/register">Register here</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="dashboard">
+  <section class="dashboard-hero">
+    <p class="hero-eyebrow">Portfolio</p>
+    <h1>Code Review Archive</h1>
+    <p class="hero-copy">A premium timeline of your technical quality, performance posture, and engineering discipline.</p>
+    <div class="hero-metrics" *ngIf="!loading && reviews.length > 0">
+      <div class="metric-tile">
+        <span class="metric-label">Total Reviews</span>
+        <strong>{{ reviews.length }}</strong>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Latest Score</span>
+        <strong>{{ reviews[0].score }}%</strong>
+      </div>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading reviews...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && reviews.length === 0" class="empty-state">
+    <p>No code reviews yet. <a routerLink="/code-review">Start reviewing code</a></p>
+  </div>
+
+  <div *ngIf="!loading && reviews.length > 0" class="reviews-grid">
+    <div *ngFor="let review of reviews" class="review-card">
+      <div class="review-header">
+        <h3>{{ review.filename || 'Code Review' }}</h3>
+        <span class="language-badge">{{ review.language }}</span>
+      </div>
+
+      <div class="review-score" [ngClass]="getScoreClass(review.score)">
+        {{ review.score }}%
+      </div>
+
+      <div class="review-content">
+        <p class="summary">{{ review.summary }}</p>
+        <p class="date">{{ review.createdAt | date: 'short' }}</p>
+      </div>
+
+      <div class="review-actions">
+        <button [routerLink]="['/code-review', review.id]" class="btn-view">
+          View Details
+        </button>
+        <button (click)="deleteReview(review.id)" class="btn-delete">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

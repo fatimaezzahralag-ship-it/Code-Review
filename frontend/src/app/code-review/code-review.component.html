@@ -1,0 +1,122 @@
+<div class="code-review">
+  <section class="review-hero">
+    <p class="hero-eyebrow">Atelier Studio</p>
+    <h1>Code Review Assistant</h1>
+    <p class="hero-copy">Submit code, receive precision feedback, and deliver software with elite engineering standards.</p>
+  </section>
+
+  <div class="review-container">
+    <div class="form-section">
+      <h2>Submit Code For Review</h2>
+
+      <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+        <div class="form-group">
+          <label for="language">Language</label>
+          <select id="language" formControlName="language" class="form-control">
+            <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="code">Code (Paste or Upload)</label>
+          <textarea
+            id="code"
+            formControlName="code"
+            placeholder="Paste your code here or upload a file below"
+            rows="10"
+            class="form-control"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="file">Upload File</label>
+          <input
+            type="file"
+            id="file"
+            (change)="onFileSelected($event)"
+            class="form-control"
+            accept=".py,.java,.js,.ts,.cpp,.c,.cs,.go,.rb,.php,.sql,.html,.css,.json,.yaml,.xml,.rs"
+          >
+          <small class="selected-file" *ngIf="uploadedFile">Selected: {{ uploadedFile.name }}</small>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>Focus Areas (optional)</legend>
+          <div class="checkbox-group">
+            <div *ngFor="let area of focusAreas" class="checkbox">
+              <input
+                type="checkbox"
+                [id]="area"
+                [value]="area"
+                (change)="onFocusAreaChange(area, $event)"
+              >
+              <label [for]="area">{{ area }}</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="error-message" *ngIf="error">{{ error }}</div>
+
+        <button
+          type="submit"
+          [disabled]="(!reviewForm.valid && !uploadedFile) || reviewing"
+          class="btn-submit"
+        >
+          {{ reviewing ? 'Analyzing...' : 'Submit for Review' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="results-section" *ngIf="result">
+      <h2>Review Results</h2>
+
+      <div class="result-header">
+        <div class="score" [ngClass]="getScoreClass()">
+          {{ result.score }}%
+        </div>
+        <div class="result-info">
+          <p><strong>Language:</strong> {{ result.language }}</p>
+          <p *ngIf="result.filename"><strong>File:</strong> {{ result.filename }}</p>
+          <p><strong>Date:</strong> {{ result.createdAt | date: 'short' }}</p>
+        </div>
+      </div>
+
+      <div class="summary" *ngIf="result.summary">
+        <h3>Summary</h3>
+        <p>{{ result.summary }}</p>
+      </div>
+
+      <div class="issues" *ngIf="result.issues && result.issues.length > 0">
+        <h3>Issues Found ({{ result.issues.length }})</h3>
+        <div *ngFor="let issue of result.issues" class="issue">
+          <span class="severity" [ngClass]="'severity-' + (issue.severity || 'info')">
+            {{ issue.severity || 'info' }}
+          </span>
+          <div class="issue-content">
+            <p class="issue-message">{{ issue.message }}</p>
+            <p *ngIf="issue.suggestion" class="issue-suggestion">💡 {{ issue.suggestion }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggestions" *ngIf="result.suggestions && result.suggestions.length > 0">
+        <h3>Suggestions</h3>
+        <ul>
+          <li *ngFor="let suggestion of result.suggestions">{{ suggestion }}</li>
+        </ul>
+      </div>
+
+      <div class="improvements" *ngIf="result.improvements && result.improvements.length > 0">
+        <h3>Improvements</h3>
+        <ul>
+          <li *ngFor="let improvement of result.improvements">{{ improvement }}</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button (click)="downloadResult()" class="btn-download">Download Result</button>
+        <button (click)="result = null; reviewForm.reset()" class="btn-new">New Review</button>
+      </div>
+    </div>
+  </div>
+</div>
